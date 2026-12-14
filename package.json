@@ -2,12 +2,12 @@
   "name": "vscode-open-2",
   "displayName": "Open File with Default",
   "description": "Opens the current file with the default for the OS",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "icon": "open.png",
-	"publisher": "m-sundvick",
-	"author": {
-		"name": "Michael Sundvick"
-	},
+  "publisher": "m-sundvick",
+  "author": {
+    "name": "Michael Sundvick"
+  },
   "engines": {
     "vscode": "^1.75.0"
   },
@@ -30,9 +30,6 @@
     "Other"
   ],
   "main": "./dist/main",
-  "activationEvents": [
-    "onStartupFinished"
-  ],
   "contributes": {
     "commands": [
       {
@@ -58,8 +55,18 @@
     "keybindings": [
       {
         "command": "vscode-open.openFileWithDefaultApplication",
-        "key": "ctrl+alt+o",
-        "mac": "cmd+alt+o"
+        "key": "alt+o",
+        "mac": "cmd+alt+o",
+        "when": "!listFocus || inputFocus"
+      },
+      {
+        "command": "vscode-open.openFileWithDefaultApplication",
+        "key": "alt+o",
+        "mac": "cmd+alt+o",
+        "when": "listFocus && !inputFocus",
+        "args": {
+          "source": "list"
+        }
       }
     ]
   },
@@ -71,9 +78,9 @@
     "pretest": "npm run esbuild-base && npm run lint",
     "package": "vsce package",
     "deploy": "vsce publish"
-    },
+  },
   "devDependencies": {
-    "@types/node": "^12.14.1",
+    "@types/node": "~18.17.1",
     "@types/vscode": "^1.75.0",
     "@typescript-eslint/eslint-plugin": "^4.17.0",
     "@typescript-eslint/parser": "^4.17.0",
@@ -83,10 +90,7 @@
     "@vscode/vsce": "^2.15.0",
     "node": "^18.17.1"
   },
-  "dependencies": {
-    "open": "^8.4.2"
-  },
   "volta": {
     "node": "18.17.1"
   }
-} 
+}
